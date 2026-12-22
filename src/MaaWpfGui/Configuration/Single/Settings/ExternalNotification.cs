@@ -82,6 +82,7 @@ public partial class ExternalNotification : NotifyPropertyChangedWithValue, IJso
 
     [JsonDerivedType(typeof(Smtp), typeDiscriminator: nameof(Smtp))]
     [JsonDerivedType(typeof(ServerChan), typeDiscriminator: nameof(ServerChan))]
+    [JsonDerivedType(typeof(ServerChanMax), typeDiscriminator: nameof(ServerChanMax))]
     [JsonDerivedType(typeof(Discord), typeDiscriminator: nameof(Discord))]
     [JsonDerivedType(typeof(DingTalk), typeDiscriminator: nameof(DingTalk))]
     [JsonDerivedType(typeof(Telegram), typeDiscriminator: nameof(Telegram))]
@@ -94,6 +95,8 @@ public partial class ExternalNotification : NotifyPropertyChangedWithValue, IJso
     public record class Smtp(string Server = "", string Port = "", string User = "", string Password = "", string From = "", string To = "", bool UseSsl = false, bool RequiresAuthentication = false) : Base;
 
     public record class ServerChan(string SendKey = "") : Base;
+
+    public record class ServerChanMax(string PushUrl = "", string SendKey = "") : Base;
 
     public record class Discord(string BotToken = "", string UserId = "") : Base;
 

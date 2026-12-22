@@ -33,6 +33,7 @@ public sealed record ExternalNotificationChannel(
 {
     public static IReadOnlyList<ExternalNotificationChannel> All { get; } = Array.AsReadOnly<ExternalNotificationChannel>([
         Define<ServerChan, ServerChanConfig>("ServerChan", config => new(config), config => new ServerChanNotificationProvider(Instances.HttpService, config), "Server Chan"),
+        Define<ServerChanMax, ServerChanMaxConfig>("Server酱 Max", config => new(config), config => new ServerChanMaxNotificationProvider(Instances.HttpService, config)),
         Define<Telegram, TelegramConfig>("Telegram", config => new(config), config => new TelegramNotificationProvider(Instances.HttpService, config)),
         Define<Discord, DiscordConfig>("Discord", config => new(config), config => new DiscordNotificationProvider(Instances.HttpService, config)),
         Define<DingTalk, DingTalkConfig>("DingTalk", config => new(config), config => new DingTalkNotificationProvider(Instances.HttpService, config)),
