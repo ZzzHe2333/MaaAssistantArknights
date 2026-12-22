@@ -223,6 +223,7 @@
                     <d:ListBox.ItemsSource>
                         <x:Array Type="{x:Type config:BaseConfig}">
                             <config:ServerChanConfig />
+                            <config:ServerChanMaxConfig />
                             <config:TelegramConfig />
                             <config:DiscordConfig />
                             <config:DingTalkConfig />
@@ -276,6 +277,52 @@
                                             CommandParameter="{Binding}"
                                             ToolTip="{DynamicResource Common.Delete}" />
                                     </Grid>
+                                    <hc:PasswordBox
+                                        Width="400"
+                                        Height="30"
+                                        Margin="10"
+                                        hc:InfoElement.Title="{DynamicResource ExternalNotification.ServerChan.SendKey}"
+                                        IsSafeEnabled="False"
+                                        ShowEyeButton="True"
+                                        UnsafePassword="{Binding SendKey}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type config:ServerChanMaxConfig}">
+                            <Border
+                                Margin="4"
+                                Padding="8"
+                                HorizontalAlignment="Stretch">
+                                <StackPanel d:DataContext="{d:DesignInstance {x:Type config:ServerChanMaxConfig}}" Orientation="Vertical">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <hc:Divider
+                                            Grid.Column="0"
+                                            Margin="0,5,16,0"
+                                            Content="Server酱 Max" />
+                                        <Button
+                                            Grid.Column="1"
+                                            Width="25"
+                                            Height="25"
+                                            Margin="0,0,10,0"
+                                            Padding="0"
+                                            hc:IconElement.Geometry="{StaticResource DeleteTaskGeometry}"
+                                            hc:IconElement.Height="15"
+                                            hc:IconElement.Width="15"
+                                            Command="{s:Action RemoveConfig}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip="{DynamicResource Common.Delete}" />
+                                    </Grid>
+                                    <hc:TextBox
+                                        Width="400"
+                                        Height="30"
+                                        Margin="10"
+                                        hc:InfoElement.Title="Max Push URL"
+                                        Text="{Binding PushUrl, UpdateSourceTrigger=PropertyChanged}" />
                                     <hc:PasswordBox
                                         Width="400"
                                         Height="30"
